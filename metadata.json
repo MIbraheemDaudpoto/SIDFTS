@@ -1,0 +1,14 @@
+{
+  "name": "SIDFTS: Sindh Integrated Digital FIR System",
+  "description": "A secure, citizen-centric platform for digital FIR filing, real-time case tracking, and AI-powered auditing for the Sindh Police, integrated with IGPCMS and PSRMS standards.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "AI-Powered Auditing",
+    "Real-time Tracking",
+    "Multi-lingual Support (Urdu, Sindhi, English)",
+    "Blockchain-ready Audit Logs"
+  ]
+}

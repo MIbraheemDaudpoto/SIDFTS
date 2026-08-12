@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user (citizen or officer)",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "cnic": { "type": "string", "description": "13-digit CNIC with hyphens" },
+        "mobile": { "type": "string" },
+        "gender": { "type": "string", "enum": ["M", "F", "Other"] },
+        "district": { "type": "string" },
+        "role": { "type": "string", "enum": ["CITIZEN", "OFFICER", "SUPERVISOR", "DIVISIONAL_HEAD", "ADMIN"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "cnic", "mobile", "role"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "FIR or general complaint record",
+      "type": "object",
+      "properties": {
+        "trackingId": { "type": "string" },
+        "citizenId": { "type": "string" },
+        "subject": { "type": "string" },
+        "category": { "type": "string" },
+        "district": { "type": "string" },
+        "details": {
+          "type": "object",
+          "properties": {
+            "fatherName": { "type": "string" },
+            "passportNumber": { "type": "string" },
+            "whatsapp": { "type": "string" },
+            "statement": { "type": "string" }
+          }
+        },
+        "evidenceIds": { "type": "array", "items": { "type": "string" } },
+        "accused": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "cnic": { "type": "string" },
+              "phone": { "type": "string" }
+            }
+          }
+        },
+        "status": { "type": "string", "enum": ["Pending", "In-Process", "Resolved", "Dismissed"] },
+        "assignedStationId": { "type": "string" },
+        "officerAssigned": { "type": "string" },
+        "confidenceScore": { "type": "number", "description": "AI-generated trust score" },
+        "aiShieldAudit": { "type": "string", "description": "AI analysis summary" },
+        "blockchainReceipt": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingId", "citizenId", "subject", "status"]
+    },
+    "Station": {
+      "title": "Police Station",
+      "description": "Information about a police station",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "district": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        }
+      }
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Immutable activity log",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "resource": { "type": "string" },
+        "resourceId": { "type": "string" },
+        "prevHash": { "type": "string" },
+        "currHash": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data"
+    },
+    "/complaints/{complaintId}": {
+      "schema": "Complaint",
+      "description": "Complaint and FIR records"
+    },
+    "/stations/{stationId}": {
+      "schema": "Station",
+      "description": "Police station registry"
+    },
+    "/audit_logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "System-wide audit trail"
+    },
+    "/test/{docId}": {
+      "schema": { "type": "object", "properties": {} },
+      "description": "Connectivity test path"
+    }
+  }
+}
